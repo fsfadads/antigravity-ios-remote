@@ -1,0 +1,18 @@
+{
+  "name": "Antigravity iOS Remote",
+  "short_name": "AGY Remote",
+  "description": "面向 Google Antigravity Remote Agents 与 VPS Remote Control 的移动优先配置控制台",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#ffffff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

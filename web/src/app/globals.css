@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f5f6f8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eef0f4;
+  --text-primary: #0f172a;
+  --text-secondary: #52525b;
+  --text-tertiary: #71717a;
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --accent-blue: #007aff;
+  --accent-blue-soft: rgba(0, 122, 255, 0.1);
+  --status-danger: #dc2626;
+  --status-danger-soft: rgba(220, 38, 38, 0.1);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.03);
+  --shadow-pill: 0 1px 3px rgba(15, 23, 42, 0.1), 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* 顶部与底部实色栏，避免大面积 backdrop-filter / blur */
+.ios-bar-top {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hairline);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.ios-bar-bottom {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-hairline);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+}
+
+.ios-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+/* 按钮与可点击卡片的按压缩放反馈（<= 200ms，仅 transform / opacity） */
+.ios-pressable {
+  transition: transform 150ms var(--ease-press), opacity 150ms var(--ease-press);
+  cursor: pointer;
+}
+
+.ios-pressable:active {
+  transform: scale(0.96);
+  opacity: 0.88;
+}
+
+/* 页面与视图切换的形变淡入过渡（<= 400ms，仅 transform / opacity） */
+@keyframes ios-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.ios-panel-enter {
+  animation: ios-panel-in 300ms var(--ease-ios) both;
+}
+
+/* 分段滑块与指示条：仅做 transform 平滑位移 */
+.ios-morph-thumb {
+  transition: transform 280ms var(--ease-ios);
+  box-shadow: var(--shadow-pill);
+}
+
+.ios-tab-indicator {
+  transition: transform 280ms var(--ease-ios);
+}
+
+/* Toast 出现与消失动画 */
+@keyframes ios-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ios-toast-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+}
+
+.ios-toast-enter {
+  animation: ios-toast-in 220ms var(--ease-ios) both;
+}
+
+.ios-toast-exit {
+  animation: ios-toast-out 180ms var(--ease-press) both;
+}
+
+/* 尊重系统减少动态效果设置 */
+@media (prefers-reduced-motion: reduce) {
+  .ios-pressable,
+  .ios-morph-thumb,
+  .ios-tab-indicator,
+  .ios-panel-enter,
+  .ios-toast-enter,
+  .ios-toast-exit {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ios-pressable:active {
+    transform: none;
+  }
+}
